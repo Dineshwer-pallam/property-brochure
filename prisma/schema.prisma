@@ -1,0 +1,49 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Property {
+  id          String   @id @default(cuid())
+  title       String
+  propertyType String
+  price       Float
+  currency    String
+  bedrooms    Int
+  bathrooms   Int
+  area        Float
+  areaUnit    String
+  address     String
+  description String
+  highlights  String   // JSON string
+  agentName   String
+  agentPhone  String
+  agentEmail  String   @default("")
+  companyName String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  brochures   Brochure[]
+}
+
+model Template {
+  id          String   @id @default(cuid())
+  name        String
+  htmlContent String
+  cssContent  String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  brochures   Brochure[]
+}
+
+model Brochure {
+  id          String   @id @default(cuid())
+  propertyId  String
+  property    Property @relation(fields: [propertyId], references: [id])
+  templateId  String
+  template    Template @relation(fields: [templateId], references: [id])
+  createdAt   DateTime @default(now())
+}
