@@ -45,6 +45,26 @@ export default function BrochureEditorPage() {
 
         // Add Custom Real Estate Blocks
         const bm = gjsEditor.BlockManager;
+
+        bm.add('re-rooms-loop', {
+          label: 'Rooms Loop (Dynamic Array)',
+          category: 'Real Estate Data',
+          content: `
+            <div style="column-count: 2; column-gap: 30px; width: 100%; font-family: Arial, sans-serif;">
+              {{#each rooms}}
+              <div style="break-inside: avoid; margin-bottom: 20px;">
+                <h3 style="color: #ba2226; font-size: 16px; margin: 0 0 5px 0; font-weight: bold;">
+                  {{name}} 
+                  {{#if dimensions}}
+                    <span style="font-size: 12px; color: #555; font-weight: normal;">({{dimensions}})</span>
+                  {{/if}}
+                </h3>
+                <p style="font-size: 13px; line-height: 1.4; margin: 0; color: #333;">{{description}}</p>
+              </div>
+              {{/each}}
+            </div>
+          `
+        });
         
         bm.add('re-title', {
           label: 'Property Title',
@@ -166,12 +186,13 @@ export default function BrochureEditorPage() {
           <div className="text-xl font-bold border-l border-slate-700 pl-4 py-1">Brochure Editor</div>
         </div>
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-slate-300">Variables:</span>
-            <code className="bg-slate-800 px-2 py-1 rounded text-xs">{"{{title}}"}</code>
-            <code className="bg-slate-800 px-2 py-1 rounded text-xs">{"{{price}}"}</code>
-            <code className="bg-slate-800 px-2 py-1 rounded text-xs">{"{{description}}"}</code>
-            <code className="bg-slate-800 px-2 py-1 rounded text-xs">{"{{bedrooms}}"}</code>
+          <div className="flex items-center gap-2 overflow-x-auto max-w-lg">
+            <span className="text-sm text-slate-300 shrink-0">Variables:</span>
+            <code className="bg-slate-800 px-2 py-1 rounded text-xs shrink-0">{"{{title}}"}</code>
+            <code className="bg-slate-800 px-2 py-1 rounded text-xs shrink-0">{"{{price}}"}</code>
+            <code className="bg-slate-800 px-2 py-1 rounded text-xs shrink-0">{"{{groundRent}}"}</code>
+            <code className="bg-slate-800 px-2 py-1 rounded text-xs shrink-0">{"{{epcRating}}"}</code>
+            <code className="bg-slate-800 px-2 py-1 rounded text-xs shrink-0 whitespace-nowrap">{"{{#each rooms}}"}</code>
           </div>
           <button
             onClick={handleDownloadPDF}

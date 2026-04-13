@@ -24,6 +24,20 @@ model Property {
   agentPhone  String
   agentEmail  String   @default("")
   companyName String   @default("")
+  
+  // Missing Agent Info
+  agentAddress     String   @default("")
+
+  // Financials & Details
+  groundRent       String?  @default("")
+  serviceCharge    String?  @default("")
+  leaseYears       String?  @default("")
+  buildingInsurance String?  @default("")
+  councilTaxBand   String?  @default("")
+  epcRating        String?  @default("")
+  
+  // Rooms (JSON string: { name, dimensions, description }[])
+  rooms            String   @default("[]")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   brochures   Brochure[]

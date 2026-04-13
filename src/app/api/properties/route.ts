@@ -17,7 +17,19 @@ const propertySchema = z.object({
   agentName: z.string(),
   agentPhone: z.string(),
   agentEmail: z.string().optional(),
-  companyName: z.string().optional()
+  companyName: z.string().optional(),
+  agentAddress: z.string().optional(),
+  groundRent: z.string().optional(),
+  serviceCharge: z.string().optional(),
+  leaseYears: z.string().optional(),
+  buildingInsurance: z.string().optional(),
+  councilTaxBand: z.string().optional(),
+  epcRating: z.string().optional(),
+  rooms: z.array(z.object({
+    name: z.string(),
+    dimensions: z.string().optional(),
+    description: z.string()
+  })).default([])
 });
 
 export async function GET() {
@@ -41,7 +53,15 @@ export async function POST(request: Request) {
         ...body,
         agentEmail: body.agentEmail || '',
         companyName: body.companyName || '',
-        highlights: JSON.stringify(body.highlights)
+        agentAddress: body.agentAddress || '',
+        groundRent: body.groundRent || '',
+        serviceCharge: body.serviceCharge || '',
+        leaseYears: body.leaseYears || '',
+        buildingInsurance: body.buildingInsurance || '',
+        councilTaxBand: body.councilTaxBand || '',
+        epcRating: body.epcRating || '',
+        highlights: JSON.stringify(body.highlights),
+        rooms: JSON.stringify(body.rooms)
       }
     });
 

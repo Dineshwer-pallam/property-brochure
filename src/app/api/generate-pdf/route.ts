@@ -19,10 +19,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Property not found' }, { status: 404 });
     }
 
-    // Parse highlights back into an array for template usage
+    // Parse highlights and rooms back into arrays for template usage
+    let parsedRooms = [];
+    try {
+      parsedRooms = JSON.parse(property.rooms || '[]');
+    } catch(e) {}
+
     const parsedProperty = {
       ...property,
-      highlights: JSON.parse(property.highlights || '[]')
+      highlights: JSON.parse(property.highlights || '[]'),
+      rooms: parsedRooms
     };
 
     // Compile the HTML template with Handlebars
